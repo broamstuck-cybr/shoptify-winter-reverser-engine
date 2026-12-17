@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><base href="/r/d676196ceed873f8a437/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#11110f">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Afterlight">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/afterlight-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/afterlight-192.png">
+  <title>Afterlight · Piscine des Ormes</title>
+  <meta name="description" content="Walk through an abandoned municipal pool at golden hour. Beyond the filter room, the showers are still running.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Afterlight · Piscine des Ormes">
+  <meta property="og:description" content="Walk through an abandoned municipal pool at golden hour. Beyond the filter room, the showers are still running.">
+  <meta property="og:image" content="https://afterlight-piscine-des-ormes.openai.chatgpt.site/iris/afterlight.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="A stained-glass lantern casts coloured light over the marble columns and water of the Bassin des Iris.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23181512' rx='13'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23ffcb79'/%3E%3Cpath d='M5 34H58M32 6V58' stroke='%23181512' stroke-width='4'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-CoKVkwCL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/geometry-DDkuJxGa.js">
+  <link rel="modulepreload" crossorigin href="./assets/engine-DGWLjpSb.js">
+  <link rel="modulepreload" crossorigin href="./assets/acoustics-Dt6aS7Gy.js">
+  <link rel="modulepreload" crossorigin href="./assets/textiles-C-hr_vtY.js">
+  <link rel="modulepreload" crossorigin href="./assets/pool-Bq9Pi5Nt.js">
+  <link rel="modulepreload" crossorigin href="./assets/teaching-D_acCtQJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/span-transfer-eEsnlPBS.js">
+  <link rel="modulepreload" crossorigin href="./assets/load-CSCIEYIz.js">
+  <link rel="modulepreload" crossorigin href="./assets/iris-DwKJuJb9.js">
+  <link rel="modulepreload" crossorigin href="./assets/batch-BPzNVgIu.js">
+  <link rel="modulepreload" crossorigin href="./assets/plunge-parts-Cs7r2_Zx.js">
+  <link rel="modulepreload" crossorigin href="./assets/cloth-streams-Dcm3VvdB.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-0xdNCxmd.css">
+  <meta name="afterlight-surfaces" content="./surfaces.json?v=0de00a111004db0ed05f">
+</head>
+<body>
+  <main id="viewer">
+    <canvas id="world" aria-label="Walk through the halls of Piscine des Ormes" tabindex="0"></canvas>
+    <div id="loader" role="status">
+      <div class="roll"><i></i><span>AFTERLIGHT</span></div>
+      <div class="track"><div id="progress"></div></div>
+      <p class="meta" id="loading">Opening the pool hall</p>
+      <button id="reopen" class="enter" hidden>Reload</button>
+      <button id="retry-low" class="enter" hidden>Try Performance mode</button>
+    </div>
+    <div id="intro" hidden>
+      <div class="credit">
+        <h1>Afterlight</h1>
+        <label class="location" title="Choose a starting point">
+          <span id="place" aria-hidden="true">Piscine des Ormes</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <select id="arrival" aria-label="Starting point">
+            <option value="">Piscine des Ormes</option>
+            <option value="filters">Filtration</option>
+            <option value="basin2">Bassin n° 2</option>
+            <option value="splash">Pataugeoire</option>
+            <option value="gallery2">Galerie vitrée</option>
+            <option value="maison">Le Pavillon</option>
+            <option value="porte">La porte</option>
+            <option value="apesanteur">L’Apesanteur</option>
+            <option value="orangerie">L’Apesanteur · L’Orangerie</option>
+            <option value="lecture">L’Apesanteur · Salon de lecture</option>
+            <option value="douches">L’Apesanteur · Les Douches</option>
+            <option value="hammam">L’Apesanteur · Le Hammam</option>
+            <option value="cabine">L’Apesanteur · La Cabine</option>
+            <option value="belvedere">L’Apesanteur · Le Belvédère</option>
+            <option value="iris">Bassin des Iris</option>
+            <option value="archive">Salle des films</option>
+            <option value="foyer3">Foyer des Naïades</option>
+            <option value="theatre">Théâtre d’eau</option>
+            <option value="regie">La Régie</option>
+            <option value="plunge">Le Plongeoir</option>
+            <option value="jardin">Jardin d’hiver</option>
+            <option value="marees">Les Marées</option>
+            <option value="ecume">Les Marées · Écume</option>
+            <option value="promenade">Les Marées · Promenade</option>
+            <option value="nocturne">La Nocturne</option>
+            <option value="traverse">La Nocturne · La Traverse</option>
+            <option value="diner">La Nocturne · Le Diner</option>
+            <option value="flipper">La Nocturne · Salle de jeux</option>
+            <option value="minuit">La Nocturne · À fleur d’eau</option>
+            <option value="deluge">Le Déluge</option>
+            <option value="arcade">Le Déluge · L’Arcade</option>
+            <option value="vitrines">Le Déluge · Les Vitrines</option>
+            <option value="rupture">Le Déluge · L’Orage</option>
+            <option value="balcon">Le Déluge · Le Balcon</option>
+            <option value="plongeon">Le Déluge · La Brèche</option>
+            <option value="mezzanine">Le Déluge · La Coursive</option>
+            <option value="trop-pleins">Le Déluge · Les Trop-pleins</option>
+            <option value="halles">Le Déluge · Les Halles</option>
+            <option value="caisse">Le Déluge · Caisse 02</option>
+          </select>
+        </label>
+      </div>
+      <button id="enter" class="enter"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10h15m-6-6 6 6-6 6"/></svg>Explore</button>
+      <button id="vr" class="vr" hidden aria-describedby="vr-guide"><svg aria-hidden="true" width="22" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14q3 0 3 3l1 7q0 3-3 3h-3q-1.5 0-3-2.5l-1-1.5q-1-1.5-2 0l-1 1.5Q8.5 17 7 17H4q-3 0-3-3l1-7q0-3 3-3Z"/><path d="M7 8h10" opacity=".6"/></svg>Enter VR</button>
+      <div id="vr-guide" hidden>Left stick to move · Right stick to turn<br>Hold a pinch to walk · Swipe a pinch sideways to turn</div>
+      <div id="guide"><b>WASD</b> Move <b>Mouse</b> Look <b>Space</b> Jump <b>C</b> Dive <b>F</b> Flashlight <b>Esc</b> Pause</div>
+      <button id="controls" aria-label="Camera settings" title="Camera settings"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+    </div>
+    <button id="pause" aria-label="Pause" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h3.5v12H5zM12 4h3.5v12H12z"/></svg></button>
+    <button id="torch-toggle" aria-label="Flashlight" aria-pressed="false" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10v4l-2 2v10H9V12l-2-2zM9 10h6M12 14v2M12 1v2m-5-2 1 2m9-2-1 2"/></svg>
+    </button>
+    <button id="sprint" aria-label="Sprint or swim faster" aria-pressed="false" hidden>
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="16" cy="3.9" r="2.1" fill="currentColor" stroke="none"/>
+        <path d="M5.5 9.5 9 6.7l4.7 1.1 3.5 4 4.2-.9M13.7 7.8l-4.1 6 5.8 2 1.1 5.4M9.6 13.8 7 18l-5-.6"/>
+      </svg>
+    </button>
+    <button id="jump" aria-label="Jump, surface or climb out" hidden>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 16V3M6 9l6-6 6 6M5 20.5h14"/>
+      </svg>
+    </button>
+    <button id="dip" aria-label="Dive or float" aria-pressed="false" hidden>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="dip-arrow" d="M12 2.5V11M8.2 7.2 12 11l3.8-3.8"/>
+        <path d="M2 14q2.5 2.5 5 0t5 0 5 0 5 0M2 19q2.5 2.5 5 0t5 0 5 0 5 0"/>
+      </svg>
+    </button>
+    <aside id="panel" aria-label="Camera and lighting" hidden>
+      <div class="bar"><span class="meta">AFTERLIGHT</span><button id="close" aria-label="Close settings">×</button></div>
+      <h2>Camera &amp; light</h2>
+      <div class="settings">
+      <label>Exposure <output id="stops">0 EV</output><input id="exposure" type="range" min="-2" max="2" step=".1" value="0"></label>
+      <label>Bodycam lens<input id="bodycam" type="range" min="0" max="1" step=".05" value="1"></label>
+      <label>Body movement<input id="motion" type="range" min="0" max="1" step=".05" value="1"></label>
+      <label>Quality<select id="quality"><option value="low">Performance</option><option value="smooth" title="Full effects at up to 2.5 megapixels">Smooth</option><option value="balanced">Balanced</option><option value="high" selected>Native</option><option value="ultra">Ultra</option></select></label>
+      <div class="photo">
+        <button id="still" title="Save a HUD-free JPEG at the current resolution"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg> <span id="shutter">Save still</span></button>
+        <div id="dimensions" class="meta"></div>
+      </div>
+      <label>Anti-aliasing<select id="aa">
+        <option value="temporal">Temporal</option>
+        <option value="hybrid">Temporal + FXAA</option>
+        <option value="advanced" selected>Temporal Advanced</option>
+        <option value="advanced-fxaa">Temporal Advanced + FXAA</option>
+        <option value="fxaa">FXAA only</option>
+      </select></label>
+      <label>Sharpness<input id="sharpness" type="range" min="0" max="1.5" step=".05" value=".95"></label>
+      <label>Flashlight<input type="checkbox" id="torch"></label>
+      <label>Bounced light<input type="checkbox" id="gi" checked></label>
+      <label>Light shafts<input type="checkbox" id="air" checked></label>
+      <label>Reflections<input type="checkbox" id="reflections" checked></label>
+      <label>Sound<input type="checkbox" id="sound" checked></label>
+      <label id="hdr-line">HDR output<input type="checkbox" id="hdr" aria-describedby="display" disabled></label>
+      <div id="display" class="meta" role="status"></div>
+      <p id="keys">WASD to move · Mouse or arrows to look<br>Shift to run or swim faster · C to crouch or dive<br>Space to jump, surface or climb out at the edge<br>E for pool ladders · F for flashlight<br>G for bounced light · Esc to pause<br>Shift + F for full screen</p>
+      <div id="vr-settings" hidden>
+        <button id="vr-resume" class="vr">Enter VR</button>
+        <p><b>Controllers</b> Left stick to move, right to turn. Left grip to run, right to dive. A to jump or surface. Right trigger to interact, left for the light. Hold B to leave.</p>
+        <p><b>Hands</b> Hold a pinch to walk where you look. Swipe a pinch sideways to turn. Look down while swimming to dive. Pinch both hands to jump or surface. Tap to interact or toggle the light.</p>
+      </div>
+      </div>
+      <div class="actions"><button id="reset">Start over</button><button class="enter" id="resume">Resume</button></div>
+    </aside>
+    <button id="ladder-action" class="meta" hidden></button>
+    <div id="transit" class="meta" hidden role="status"></div>
+    <div id="toast" role="status"></div>
+  </main>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b510b6bedcab50',t:'MTc5NzUwMTQ2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b510b6bedcab50',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
