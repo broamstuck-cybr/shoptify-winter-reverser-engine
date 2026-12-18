@@ -1,0 +1,38 @@
+{
+  "target": "https://changfeng-guizang.op7418.chatgpt.site/",
+  "capturedAt": "2026-12-18T06:06:47.230864+00:00",
+  "savedFiles": [
+    {
+      "file": "cover.jpg",
+      "url": "https://changfeng-guizang.op7418.chatgpt.site/cover.jpg",
+      "bytes": 218791,
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "file": "flight.css",
+      "url": "https://changfeng-guizang.op7418.chatgpt.site/flight.css",
+      "bytes": 40790,
+      "status": 200
+    },
+    {
+      "file": "flight.js",
+      "url": "https://changfeng-guizang.op7418.chatgpt.site/flight.js",
+      "bytes": 1522691,
+      "status": 200
+    },
+    {
+      "file": "index.html",
+      "url": "https://changfeng-guizang.op7418.chatgpt.site/index.html",
+      "bytes": 15232,
+      "status": 200
+    },
+    {
+      "file": "play.mp4",
+      "url": "https://changfeng-guizang.op7418.chatgpt.site/play.mp4",
+      "bytes": 23379049,
+      "status": 200,
+      "contentType": "video/mp4"
+    }
+  ]
+}

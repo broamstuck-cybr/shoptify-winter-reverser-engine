@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#182d45">
+<title>Longwind · Sea of Clouds</title>
+<meta name="author" content="歸藏">
+<meta name="description" content="Pilot a mech above the clouds. Explore Snow Well, Sky Ark, Thunder Lake and Emerald Gate.">
+<meta property="og:title" content="Longwind · Sea of Clouds">
+<meta property="og:description" content="A 3D mech flight game by Guizang">
+<meta property="og:type" content="website">
+<meta property="og:image" content="cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@op7418">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M1 7L20 17 39 7 20 32Z' fill='%23dba658'/%3E%3Cpath d='M2 14L20 21 38 14 20 26Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="flight.css">
+</head>
+<body class="ready">
+<canvas id="game" aria-label="Longwind, free mech flight" data-engine="three.js r180" width="1440" height="900" style="width: 1440px; height: 900px; left: 0px; top: 0px;"></canvas>
+<svg aria-hidden="true" id="glyphs" xmlns="http://www.w3.org/2000/svg">
+ <symbol viewBox="0 0 56 46" id="wind">
+  <path fill="currentColor" stroke="none" d="m1 6 24 8 3 7 3-7 24-8-11 9-12 3-4 9-4-9-12-3Zm6 9 15 5 6 10 6-10 15-5-11 9-5 1-5 12-5-12-5-1Z"></path>
+  <path d="m28 2 3 6-3 6-3-6ZM28 38l1.6 3-1.6 3-1.6-3Z" fill="#ffdf91" stroke="none"></path>
+  <path d="m2 2 20 7m32-7L34 9" opacity=".89"></path>
+ </symbol>
+ <symbol viewBox="0 0 24 24" id="ic-rig"><path d="m2 5 6.4 4.2L12 4l3.6 5.2L22 5l-4 6.2v5.3L12 21l-6-4.5v-5.3L2 5ZM6 11l6 2.5 6-2.5m-8 6 2-3.5 2 3.5M12 4v5"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-reset"><path d="M3 5v5h5M3 10a9 9 0 1 1 1.4 7"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-orbit"><path d="M13 18c5.5-.4 9-2.1 9-5S17.6 8 12 8 2 10.1 2 13c0 2 1.8 3.6 5.5 4.5m-2-3.4L8 17.6 4.8 20M12 4v8"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-chart"><path d="M3 5.8 9 3l6 3 6-2.8v15L15 21l-6-3-6 2.8ZM9 3v15m6-12v15"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-view"><path d="M3 7.4h4L9.1 4h5.8L17 7.4h4v12H3Z"></path><circle r="4" cx="12" cy="13"></circle></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-sound"><path d="M3 9h4l5-4v14l-5-4H3Z"></path><path class="waves" d="M15.4 8.6q3.3 3.4 0 6.8M18.5 5.6q6.5 6.4 0 12.8"></path><path class="muted" d="m16 9 5.5 6m-5.5 0 5.5-6"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-help"><circle cx="12" cy="12" r="9.3"></circle><path d="M9.2 9.2c.2-3.5 5.9-3.6 5.9 0 0 2.5-3.1 2.4-3.1 4.5m0 3v.2"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-photo"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path><path d="M10 9v6m4-6v6"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-close"><path d="m6 6 12 12m0-12L6 18"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-tour"><path d="m3 12 18-9-9 18-1.5-7.5Z M10.5 13.5 21 3"></path></symbol>
+ <symbol viewBox="0 0 24 24" id="ic-up"><path d="m4 17 8-7 8 7M4 10l8-7 8 7"></path></symbol>
+</svg>
+<div id="hud">
+ <div id="insignia"><svg><use href="#wind"></use></svg><strong>Longwind</strong><div><span id="district">Emerald Gate</span><span id="visited"><b></b><b></b><b></b><b></b></span></div><button data-language-switch="" lang="zh-CN" aria-label="切换到中文">中文</button></div>
+ <button data-do="hangar" id="hangarKey" aria-label="Hangar 0" aria-haspopup="dialog"><svg><use href="#ic-rig"></use></svg>Hangar<kbd>0</kbd></button>
+ <div id="course"><canvas id="compass" width="892" height="84"></canvas><span id="bearing">357</span><span id="pointer"></span>
+  <button data-do="chart" id="waypoint" aria-label="Chart"><i></i><span id="goal">Emerald Gate</span><b id="range">924 m</b></button>
+ </div>
+ <nav id="tools" aria-label="Flight controls">
+  <button id="showFilm" aria-label="Watch the 40-second flight demo" aria-haspopup="dialog" aria-controls="cinema">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><path d="M10 7.8 16.4 12 10 16.2Z" fill="currentColor" stroke="none"></path></svg><span>Demo</span></button>
+  <button data-do="tour" aria-label="Autopilot · G" aria-pressed="false"><svg><use href="#ic-tour"></use></svg></button>
+  <button data-do="chart" aria-label="Chart · Tab"><svg><use href="#ic-chart"></use></svg></button>
+  <button data-do="view" aria-label="Camera · C"><svg><use href="#ic-view"></use></svg></button>
+  <button data-do="sound" aria-label="Audio · M" aria-pressed="true"><svg><use href="#ic-sound"></use></svg></button>
+  <button data-do="help" aria-label="Controls &amp; settings · H"><svg><use href="#ic-help"></use></svg></button>
+ <a class="author" href="https://x.com/op7418" target="_blank" rel="noopener noreferrer" aria-label="By Guizang · Visit @op7418 on X" title="Guizang · X @op7418">
+  <strong>歸藏</strong><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.3 8.4L23.4 22h-6.8l-5.3-7-6.1 7H2l7.8-9L1.5 2h6.9l4.8 6.4ZM17.5 20h1.9L7.3 3.9h-2Z" fill="currentColor" fill-rule="evenodd" stroke="none"></path></svg><span>@op7418</span></span></a>
+ </nav>
+ <div id="guidePin" hidden=""><i></i><span></span></div>
+ <div id="trial" hidden=""><b></b><span></span><button data-do="trial">Exit</button></div>
+ <div id="velocity" hidden=""><i></i></div>
+ <div id="readout" class="gauge">
+  <div class="tag"><i></i><span id="mode">Hover</span><span class="trim"></span></div>
+  <div class="numeral"><em id="speed">0</em><small>KM/H</small></div>
+  <div class="rail"><span id="throttle" style="transform: scaleX(0);"></span></div>
+  <div id="reserve" style="transform: scaleX(1);"><i></i></div>
+ </div>
+ <div id="height" class="gauge">
+  <div class="tag"><span class="trim"></span>Altitude<i></i></div>
+  <div class="numeral"><em id="alt">3,545</em><small>M</small></div>
+  <div class="route"><svg viewBox="0 0 32 16"><path d="M1 14 11 4l5 5 3-2 7 7M12 10l8-8 11 12"></path></svg><span id="mileage">0.00</span> KM</div>
+ </div>
+ <div id="hints"><span><kbd>W</kbd><kbd>S</kbd> Throttle</span><span class="mouseTip"><b>Click to steer</b><b>Alt / Esc to release</b><b>Hold left and drag to steer</b></span><span><kbd>E</kbd><kbd>Q</kbd> Lift</span><span><kbd>F</kbd> Land</span><span><kbd>G</kbd> Cruise</span><span><kbd>H</kbd> Controls</span></div>
+ <div id="assist" hidden=""><i></i><span>Autopilot</span><button data-do="tour">Take over</button></div>
+ <div id="toast" aria-live="polite"><b></b><span></span></div>
+ <div id="touch">
+  <div id="turnPad"><i></i></div><button data-do="land" id="touchLand">Land</button><button data-hold="Space">Hover</button>
+  <button data-hold="KeyS">−</button><button data-hold="KeyW">＋</button>
+  <button data-hold="ShiftLeft" aria-label="Boost"><svg><use href="#ic-up"></use></svg></button>
+ </div>
+</div>
+<div id="stick" hidden=""><i></i></div>
+<div id="photo" hidden="">
+ <button data-do="photo"><svg><use href="#ic-tour"></use></svg>Resume</button>
+ <span>Drag to orbit · Scroll to zoom · V to hide controls</span>
+ <button data-do="format" aria-label="Change aspect ratio">Original</button>
+ <button data-do="save"><svg><use href="#ic-view"></use></svg><b>Save photo</b></button>
+</div>
+<button id="reveal" data-do="hud" aria-label="Show controls">◈</button>
+<dialog id="hangar" aria-labelledby="hangarTitle">
+ <div id="stage" tabindex="0" aria-label="Drag to turn the mech. Scroll to zoom.">
+  <div class="bayLogo"><svg><use href="#wind"></use></svg><h1 id="hangarTitle">Hangar</h1></div>
+  <div class="bayPlate"><small id="serial"></small><strong id="airName"></strong></div>
+  <div class="stageTools">
+   <span class="mouseHelp">Drag to rotate · Scroll to zoom</span>
+   <button id="reverseRig" aria-label="Rear view" title="Front / rear view"><svg><use href="#ic-orbit"></use></svg></button>
+   <button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">＋</button>
+   <button id="homeRig" aria-label="Reset view" title="Reset view"><svg><use href="#ic-reset"></use></svg></button>
+  </div>
+ </div>
+ <section id="outfit">
+  <div id="bench">
+   <div class="rackLabel"><h2>Airframe</h2><button id="leaveHangar" aria-label="Discard and return" title="Discard and return"><svg><use href="#ic-close"></use></svg></button></div>
+   <div id="models" class="bayOptions" role="group" aria-label="Airframe"><button type="button" data-label="长风" data-model="0"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M1 6 20 12 25 16 22 20 5 30 18 18 13 16Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path><g transform="translate(56 0) scale(-1 1)"><path fill="currentColor" d="M1 6 20 12 25 16 22 20 5 30 18 18 13 16Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path></g><path fill="currentColor" d="m22 2 6 6 6-6-3 9 6 5-6 5 4 11-7-6-7 6 4-11-6-5 6-5Z"></path><path fill="#131f31" d="m20 12 8 3 8-3-8 12Z"></path><path fill="var(--energy)" d="m28 14 2.4 3-2.4 4-2.4-4Z"></path></svg><span>Longwind</span></button><button type="button" data-label="赤鸢" data-model="1"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M1 2 13 11 8 2 20 11 19 5 28 17 3 34 14 22 10 23 18 17 8 15Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path><g transform="translate(56 0) scale(-1 1)"><path fill="currentColor" d="M1 2 13 11 8 2 20 11 19 5 28 17 3 34 14 22 10 23 18 17 8 15Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path></g><path fill="currentColor" d="m22 2 6 6 6-6-3 9 6 5-6 5 4 11-7-6-7 6 4-11-6-5 6-5Z"></path><path fill="#131f31" d="m20 12 8 3 8-3-8 12Z"></path><path fill="var(--energy)" d="m28 14 2.4 3-2.4 4-2.4-4Z"></path></svg><span>Firekite</span></button><button type="button" data-label="玄甲" data-model="2"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M1 9 10 9 15 6 24 8 26 17 14 23 3 23 9 19 18 15 8 15Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path><g transform="translate(56 0) scale(-1 1)"><path fill="currentColor" d="M1 9 10 9 15 6 24 8 26 17 14 23 3 23 9 19 18 15 8 15Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path></g><path fill="currentColor" d="m22 2 6 6 6-6-3 9 6 5-6 5 4 11-7-6-7 6 4-11-6-5 6-5Z"></path><path fill="#131f31" d="m20 12 8 3 8-3-8 12Z"></path><path fill="var(--energy)" d="m28 14 2.4 3-2.4 4-2.4-4Z"></path></svg><span>Aegis</span></button><button type="button" data-label="望舒" data-model="3"><svg viewBox="0 0 56 36" aria-hidden="true"><circle cx="28" cy="12" r="10.5" stroke="#f2cd88" stroke-width="1.1"></circle><path fill="currentColor" d="M4 0Q15 11 23 8L27 18Q14 23 8 36L12 23 20 16 9 17 17 14Q7 11 4 0Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path><g transform="translate(56 0) scale(-1 1)"><path fill="currentColor" d="M4 0Q15 11 23 8L27 18Q14 23 8 36L12 23 20 16 9 17 17 14Q7 11 4 0Z"></path><path fill="var(--energy)" d="m2 7 18 8 1 2Z"></path></g><path fill="currentColor" d="m22 2 6 6 6-6-3 9 6 5-6 5 4 11-7-6-7 6 4-11-6-5 6-5Z"></path><path fill="#131f31" d="m20 12 8 3 8-3-8 12Z"></path><path fill="var(--energy)" d="m28 14 2.4 3-2.4 4-2.4-4Z"></path></svg><span>Selene</span></button></div>
+   <div class="rackLabel"><h2>Paint</h2><button id="factory"><svg><use href="#ic-reset"></use></svg>Reset paint</button></div>
+   <div id="paints"><div role="group" data-channel="hull" aria-label="Armor"><span>Armor</span><button type="button" data-label="主甲" data-color="#eceef2" style="--chip: #eceef2;" title="Armor #ECEEF2" aria-label="Armor #ECEEF2"></button><button type="button" data-label="主甲" data-color="#36445f" style="--chip: #36445f;" title="Armor #36445F" aria-label="Armor #36445F"></button><button type="button" data-label="主甲" data-color="#ca3032" style="--chip: #ca3032;" title="Armor #CA3032" aria-label="Armor #CA3032"></button><button type="button" data-label="主甲" data-color="#eeb65e" style="--chip: #eeb65e;" title="Armor #EEB65E" aria-label="Armor #EEB65E"></button><button type="button" data-label="主甲" data-color="#75c8c0" style="--chip: #75c8c0;" title="Armor #75C8C0" aria-label="Armor #75C8C0"></button><button type="button" data-label="主甲" data-color="#4885db" style="--chip: #4885db;" title="Armor #4885DB" aria-label="Armor #4885DB"></button><button type="button" data-label="主甲" data-color="#966dd4" style="--chip: #966dd4;" title="Armor #966DD4" aria-label="Armor #966DD4"></button><label class="picker"><input type="color" aria-label="Armor · Custom color"></label></div><div role="group" data-channel="trim" aria-label="Silk"><span>Silk</span><button type="button" data-label="飘带" data-color="#b3263a" style="--chip: #b3263a;" title="Silk #B3263A" aria-label="Silk #B3263A"></button><button type="button" data-label="飘带" data-color="#ffbc59" style="--chip: #ffbc59;" title="Silk #FFBC59" aria-label="Silk #FFBC59"></button><button type="button" data-label="飘带" data-color="#f5eee1" style="--chip: #f5eee1;" title="Silk #F5EEE1" aria-label="Silk #F5EEE1"></button><button type="button" data-label="飘带" data-color="#236b79" style="--chip: #236b79;" title="Silk #236B79" aria-label="Silk #236B79"></button><button type="button" data-label="飘带" data-color="#3157a4" style="--chip: #3157a4;" title="Silk #3157A4" aria-label="Silk #3157A4"></button><button type="button" data-label="飘带" data-color="#914dc7" style="--chip: #914dc7;" title="Silk #914DC7" aria-label="Silk #914DC7"></button><button type="button" data-label="飘带" data-color="#212433" style="--chip: #212433;" title="Silk #212433" aria-label="Silk #212433"></button><label class="picker"><input type="color" aria-label="Silk · Custom color"></label></div><div role="group" data-channel="light" aria-label="Glow"><span>Glow</span><button type="button" data-label="辉光" data-color="#61dfff" style="--chip: #61dfff;" title="Glow #61DFFF" aria-label="Glow #61DFFF"></button><button type="button" data-label="辉光" data-color="#73ffcf" style="--chip: #73ffcf;" title="Glow #73FFCF" aria-label="Glow #73FFCF"></button><button type="button" data-label="辉光" data-color="#ffdb7a" style="--chip: #ffdb7a;" title="Glow #FFDB7A" aria-label="Glow #FFDB7A"></button><button type="button" data-label="辉光" data-color="#ff9238" style="--chip: #ff9238;" title="Glow #FF9238" aria-label="Glow #FF9238"></button><button type="button" data-label="辉光" data-color="#ff445c" style="--chip: #ff445c;" title="Glow #FF445C" aria-label="Glow #FF445C"></button><button type="button" data-label="辉光" data-color="#c699ff" style="--chip: #c699ff;" title="Glow #C699FF" aria-label="Glow #C699FF"></button><button type="button" data-label="辉光" data-color="#e9f7ff" style="--chip: #e9f7ff;" title="Glow #E9F7FF" aria-label="Glow #E9F7FF"></button><label class="picker"><input type="color" aria-label="Glow · Custom color"></label></div></div>
+   <div class="rackLabel"><h2>Armor finish</h2></div>
+   <div id="finishes" class="bayOptions" role="group" aria-label="Armor finish"><button type="button" data-label="珠光釉" data-finish="0"><i></i><span>Pearl</span></button><button type="button" data-label="哑光陶" data-finish="1"><i></i><span>Matte</span></button><button type="button" data-label="拉丝钛" data-finish="2"><i></i><span>Brushed</span></button><button type="button" data-label="镜面铬" data-finish="3"><i></i><span>Chrome</span></button></div>
+  </div>
+  <div id="bayActions">
+   <button id="discard">Cancel</button>
+   <button id="equip"><svg><use href="#wind"></use></svg>Equip &amp; return</button>
+  </div>
+ </section>
+</dialog>
+<dialog id="panel">
+ <button data-do="back" aria-label="Close" id="close"><svg><use href="#ic-close"></use></svg></button>
+ <div id="chart">
+  <section id="navigator">
+   <canvas id="map"></canvas><div id="pins"><button aria-label="Emerald Gate"><span>01</span></button><button aria-label="Snow Well"><span>02</span></button><button aria-label="Sky Ark"><span>03</span></button><button aria-label="Thunder Lake"><span>04</span></button></div>
+  </section>
+  <section id="ports">
+   <header><div class="line"><svg><use href="#wind"></use></svg><small>Flight chart</small></div>
+    <h1>Four Realms</h1><p id="record"></p></header>
+   <div id="destinations"><button class="berth"><span>01</span>Emerald Gate<small></small></button><button class="berth"><span>02</span>Snow Well<small></small></button><button class="berth"><span>03</span>Sky Ark<small></small></button><button class="berth"><span>04</span>Thunder Lake<small></small></button></div>
+   <div class="row"><button id="aim" data-do="aim">Set course</button><button class="primary" id="relocate" data-do="go">Jump to start</button></div>
+   <div id="chartActions"><button class="textLink" data-do="navigate"><svg><use href="#ic-tour"></use></svg>Fly there</button>
+   <button class="textLink" data-do="explore"><svg><use href="#ic-up"></use></svg><span>Endless flight</span></button>
+   <button class="textLink" data-do="trial"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"></circle><path d="M10 2h4m-2 0v4m0 8 3-4m3-2 2-2"></path></svg><span>Time trial</span></button></div>
+  </section>
+ </div>
+ <div id="manual">
+  <header><div class="line"><svg><use href="#wind"></use></svg><small>Longwind</small></div><section id="languages" aria-label="Language"><button data-lang="auto" title="Use browser language" aria-pressed="true">Auto</button><button data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button><button data-lang="en" lang="en" aria-pressed="false">English</button></section><h1>Flight manual</h1></header>
+  <p class="simple">Click the flight view to lock the mouse. Press Alt or Esc to release. Hold W to accelerate and <span data-climb="">move up</span> to climb. Press F to land automatically, or hover over flat ground and hold Q to descend.</p>
+  <div class="guide">
+   <section>
+    <h2>Flight</h2>
+    <p>Throttle up / down <span><kbd>W</kbd><kbd>S</kbd></span></p>
+    <p>Bank left / right <span><kbd>A</kbd><kbd>D</kbd></span></p>
+    <p>Pitch up / down <span><kbd>↑</kbd><kbd>↓</kbd></span></p>
+    <p>Ascend / descend <span><kbd>E</kbd><kbd>Q</kbd></span></p>
+    <p>Boost / brake <span><kbd>Shift</kbd><kbd>Space</kbd></span></p>
+    <p>Roll / reverse <span><kbd>Z</kbd><kbd>X</kbd> · <kbd>U</kbd></span></p>
+    <p>Land / take off <span><kbd>F</kbd></span></p>
+    <p>Trial / endless flight <span><kbd>L</kbd><kbd>N</kbd></span></p>
+   </section>
+   <section>
+    <h2>Explore</h2>
+    <p>Chart / autopilot <span><kbd>Tab</kbd><kbd>G</kbd></span></p>
+    <p>Jump / reset <span><kbd>1–4</kbd><kbd>R</kbd></span></p>
+    <p>Camera / look back <span><kbd>C</kbd><kbd>B</kbd></span></p>
+    <p>Orbit / zoom <span>Right drag / wheel</span></p>
+    <p>Photo / hide HUD <span><kbd>P</kbd><kbd>V</kbd></span></p>
+    <p>Audio / full screen <span><kbd>M</kbd><kbd>Y</kbd></span></p>
+    <p>Level / recenter <span><kbd>T</kbd></span></p>
+    <p>Invert pitch <span><button id="invert" data-do="invert" aria-pressed="false" aria-label="Invert pitch"></button><kbd>I</kbd></span></p>
+   </section>
+  </div>
+  <p id="mobileGuide">Hold + or − to adjust speed. Tap the double chevron to boost. Drag on the left to steer and <span data-climb="">move up</span> to climb. Drag on the right to orbit. Pinch to zoom. Tap Land to approach a landing site, then tap again to take off. Tap the paper plane for autopilot. Move the stick to take over.<button data-do="invert" aria-pressed="false">Invert pitch</button></p>
+  <section class="quality"><span>Graphics<small id="renderer">WebGL 2  ·  Reversed Z  ·  Standard clouds</small><small id="renderStats" title="Frame rate during the last three seconds of flight">High  ·  1440 × 900</small></span><div><button data-quality="-1" aria-pressed="true">Auto</button><button data-quality="0" aria-pressed="false">Low</button><button data-quality="1" aria-pressed="false">Balanced</button><button data-quality="2" aria-pressed="false">High</button><button data-quality="3" aria-pressed="false">Cinema</button><button data-quality="4" aria-describedby="gpuNote" aria-pressed="false" aria-busy="false">Ultra · WebGPU</button></div>
+   <aside id="gpuOptions"><small id="gpuNote" role="status">A dedicated GPU and a WebGPU-capable browser are recommended.</small><button id="gpuLock" type="button" aria-pressed="false" title="Use the full Ultra output size. Frame rate may drop." hidden="">Lock max resolution</button></aside>
+  </section>
+  <div class="row"><button data-do="hangar" aria-label="Hangar 0">Hangar <kbd>0</kbd></button><button data-do="photo">Photo mode</button><button data-do="chart">Chart</button><button class="primary" data-do="back">Resume</button></div>
+ </div>
+</dialog>
+<div id="fade"></div>
+<div id="loading"><button data-language-switch="" hidden="" lang="zh-CN" aria-label="切换到中文">中文</button><svg><use href="#wind"></use></svg><strong>Longwind</strong><span></span><button id="fallback" hidden="">Watch the 40-second flight demo</button></div>
+<dialog id="cinema" aria-label="Longwind · 40-second flight demo">
+ <header class="movieHead">
+  <div class="movieTitle"><svg aria-hidden="true"><use href="#wind"></use></svg><strong>Longwind</strong><span>Flight demo</span></div>
+  <button data-language-switch="" lang="zh-CN" aria-label="切换到中文">中文</button>
+  <button type="button" id="fly">Resume</button>
+  <a class="author" href="https://x.com/op7418" target="_blank" rel="noopener noreferrer" aria-label="By Guizang · Visit @op7418 on X" title="Guizang · X @op7418">
+  <strong>歸藏</strong><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.3 8.4L23.4 22h-6.8l-5.3-7-6.1 7H2l7.8-9L1.5 2h6.9l4.8 6.4ZM17.5 20h1.9L7.3 3.9h-2Z" fill="currentColor" fill-rule="evenodd" stroke="none"></path></svg><span>@op7418</span></span></a>
+ </header>
+ <div class="movieStage">
+  <video controls="" playsinline="" preload="none" aria-label="Snow Well to Emerald Gate, 40 seconds of uncut gameplay"></video>
+  <button id="startFilm" aria-label="Play demo" autofocus="" hidden=""><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"></path></svg></button>
+  <p id="videoError" role="alert" hidden="">Playback unavailable. <a href="play.mp4">Open video</a></p>
+ </div>
+</dialog>
+<script defer="" src="flight.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bbf2686bdc3e53',t:'MTc5NzU3MzYyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bbf2686bdc3e53',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: hidden;"></iframe>
+</body></html>
